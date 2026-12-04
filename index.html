@@ -3,97 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Candy Bot</title>
+    <title>Candy Bot — บอท Discord ที่ช่วยดูแลเซิร์ฟเวอร์</title>
+    <meta name="description" content="Candy Bot บอท Discord ที่ช่วยจัดการเซิร์ฟเวอร์ได้ง่ายขึ้น โดย Alchemy Team">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="header">
-        <nav id="list">
-            <a href="#top">หน้าหลัก</a>
-            <a href="#dashboard">แดชบอร์ด</a>
-            <a href="#about">เกี่ยวกับ</a>
+    <header class="nav">
+        <a class="brand" href="index.html">
+            <img src="pictures/candy.png" alt="">
+            <span>Candy</span>
+        </a>
+        <nav>
+            <a class="nav-opt" href="#about">เกี่ยวกับ</a>
+            <a href="#team">ผู้พัฒนา</a>
             <a href="้help.html">ช่วยเหลือ</a>
-            <a href="#developer">ผู้พัฒนา</a>
+            <a class="btn btn-sm" href="https://discord.com/oauth2/authorize?client_id=1454904927699734731&scope=bot%20applications.commands" target="_blank" rel="noopener">เชิญบอท</a>
         </nav>
     </header>
 
-    <section class="image-thumbnail" id="top">
-        <div class="thumbnail-overlay"></div>
-    </section>
-
-    <section class="profile">
-        <div class="profile-data">
-            <img src="./pictures/candy.png" alt="Candy">
+    <main>
+        <div class="hero-bg">
+        <section class="hero wrap" id="top">
+            <div class="hero-text">
+                <p class="eyebrow"><i class="dot"></i> Online · Discord Bot</p>
+                <h1><span class="mark">Candy</span><br>Bot<b>.</b></h1>
+                <p class="lead" id="description">บอท Discord ที่ช่วยจัดการเซิร์ฟเวอร์ได้ง่ายขึ้น</p>
+                <div class="hero-actions">
+                    <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1454904927699734731&scope=bot%20applications.commands" target="_blank" rel="noopener">เชิญบอทเข้าเซิร์ฟเวอร์</a>
+                    <a class="link" href="#about">ดูว่าทำอะไรได้บ้าง</a>
+                    <a class="link" href="้help.html">ศูนย์ช่วยเหลือ →</a>
+                </div>
+            </div>
+            <div class="hero-art">
+                <div class="sticker"><img src="pictures/candy.png" alt="Candy"></div>
+                <span class="badge">by<br>Alchemy<br>Team</span>
+            </div>
+        </section>
         </div>
 
-        <div class="profile-info">
-            <div class="title-row">
-                <h1>Candy Bot</h1>
-                <img class="logo title-logo" src="https://cdn-icons-png.flaticon.com/512/4464/4464750.png" alt="">
+        <section class="stats" aria-label="สถิติ">
+            <div class="wrap stats-grid">
+                <div><strong data-count="4829">4,295</strong><span>เซิร์ฟเวอร์</span></div>
+                <div><strong data-count="210521">201,361</strong><span>สมาชิก</span></div>
+                <div><strong data-count="50" data-suffix="+">50+</strong><span>คำสั่ง</span></div>
             </div>
-            <p id="description">บอท Discord ที่ช่วยจัดการเซิร์ฟเวอร์ได้ง่ายขึ้น</p>
-            <div class="status">
-                <span class="status-dot"></span>
-                Online
+        </section>
+
+        <section class="about wrap" id="about">
+            <div class="about-head reveal">
+                <p class="eyebrow">เกี่ยวกับบอท</p>
+                <h2>ดูแลเซิร์ฟเวอร์ให้เบาลง ไม่ต้องทำทุกอย่างเอง</h2>
+                <p>สร้างและจัดการเซิร์ฟเวอร์ Discord ได้ง่ายขึ้น พร้อมฟีเจอร์ป้องกัน ระบบแชท Community และคำสั่งสนุก ๆ อีกมากมาย</p>
+                <figure class="about-thumb">
+                    <img src="pictures/candy_full_web.jpg" alt="Candy Bot" loading="lazy">
+                </figure>
             </div>
+            <ol class="features">
+                <li class="reveal">
+                    <span class="num">01</span>
+                    <div><h3>ฟีเจอร์ป้องกัน</h3><p>ช่วยคุมความเรียบร้อยของเซิร์ฟเวอร์ ลดภาระของทีมดูแล</p></div>
+                </li>
+                <li class="reveal">
+                    <span class="num">02</span>
+                    <div><h3>ระบบแชท Community</h3><p>ทำให้สมาชิกคุยกันได้สนุกและเป็นระเบียบมากขึ้น</p></div>
+                </li>
+                <li class="reveal">
+                    <span class="num">03</span>
+                    <div><h3>คำสั่งสนุก ๆ</h3><p>คำสั่งเล็ก ๆ ที่ช่วยให้เซิร์ฟเวอร์มีชีวิตชีวา</p></div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="team wrap" id="team">
+            <div class="team-head reveal">
+                <h2>ผู้พัฒนา</h2>
+                <p>ทีมเล็ก ๆ ที่อยู่เบื้องหลัง Candy</p>
+            </div>
+            <ul class="devs">
+                <li class="dev reveal">
+                    <div class="av av-yandev"></div>
+                    <div class="dev-id"><h3>yandev</h3><span>@functionalertkuy</span></div>
+                    <p class="dev-role">Development, Debug, Tester</p>
+                </li>
+                <li class="dev reveal">
+                    <div class="av av-ami"></div>
+                    <div class="dev-id"><h3>Ami</h3><span>@axmy_05</span></div>
+                    <p class="dev-role">Creative, Concept Design, Tester</p>
+                </li>
+                <li class="dev reveal">
+                    <div class="av av-shiba"></div>
+                    <div class="dev-id"><h3>Sihba DEV</h3><span>@q_pmo</span></div>
+                    <p class="dev-role">Ideas, Creative, Advisory</p>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <div class="wrap foot-in">
+            <strong>Candy Bot</strong>
+            <span>By Alchemy Team</span>
         </div>
-    </section>
-
-    <section id="dashboard" class="section-card">
-        <h2>Dashboard</h2>
-        <div class="cards">
-            <div class="card">
-                <img class="logo" src="https://cdn-icons-png.flaticon.com/512/10835/10835294.png" alt="">
-                <h3>เซิร์ฟเวอร์</h3>
-                <p>3,743</p>
-            </div>
-            <div class="card">
-                <img class="logo" src="https://cdn-icons-png.flaticon.com/512/2611/2611737.png" alt="">
-                <h3>สมาชิก</h3>
-                <p>157, 640</p>
-            </div>
-            <div class="card">
-                <img class="logo" src="https://cdn-icons-png.magnific.com/256/17653/17653595.png?semt=ais_white_label" alt="">
-                <h3>คำสั่ง</h3>
-                <p>45+</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="about" class="about">
-        <h2>เกี่ยวกับบอท</h2>
-        <p>สร้างและจัดการเซิร์ฟเวอร์ Discord ได้ง่ายขึ้น พร้อมฟีเจอร์ป้องกัน ระบบแชท Community และคำสั่งสนุก ๆ อีกมากมาย</p>
-    </section>
-
-    
-
-    <section id="developer" class="developer-section">
-        <h2>ผู้พัฒนา</h2>
-        <div class="developer-grid">
-            <div class="developer-card">
-                <div class="profile-dev profile-dev-yandev"></div>
-                <h3 class="text-name">yandev</h3>
-                <p class="developer-tag">functionalertkuy</p>
-                <p>Development, Debug, Tester</p>
-            </div>
-            <div class="developer-card">
-                <div class="profile-dev profile-dev-ami"></div>
-                <h3 class="text-name">Ami</h3>
-                <p class="developer-tag">axmy_05</p>
-                <p>Creative, Concept Design, Tester</p>
-            </div>
-            <div class="developer-card">
-                <div class="profile-dev profile-dev-shiba"></div>
-                <h3 class="text-name">Sihba DEV</h3>
-                <p class="developer-tag">q_pmo</p>
-                <p>Ideas, Creative, Advisory</p>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <h3>By Alchemy Team</h3>
     </footer>
 
     <script src="index.js"></script>
