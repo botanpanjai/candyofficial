@@ -1,8 +1,9 @@
 
+const API_URL = "https://candyofficial-backend.onrender.com";
 
 async function loadStatBots() {
     try {
-        const response = await fetch('http://localhost:3000/api/bot/stats');
+        const response = await fetch(`${API_URL}/api/bot/stats`);
 
         if (!response.ok) {
             throw new Error(`HTTP Error: ${response.status}`);
