@@ -9,7 +9,7 @@ app.use(cors());
 app.use(express.json());
 
 const PORT = process.env.PORT || 3000
-const BOT_SECRET2 = process.env.BOT_SECRET2;
+const BOT_SECRET = process.env.BOT_SECRET;
 const STALE_MS = 3 * 60 * 1000;
 
 let botStats = {
@@ -22,8 +22,8 @@ let botStats = {
 // API รับข้อมูลจาก Discord Bot
 app.post("/api/bot/stats", (req, res) => {
 
-    if (!BOT_SECRET2 ||
-        req.headers.authorization !== `Bearer ${BOT_SECRET2}`) {
+    if (!BOT_SECRET ||
+        req.headers.authorization !== `Bearer ${BOT_SECRET}`) {
         return res.status(401).json({
             success: false,
             message: "Unauthorized"
