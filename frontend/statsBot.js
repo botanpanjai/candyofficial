@@ -1,0 +1,23 @@
+
+
+async function loadStatBots() {
+    try {
+        const response = await fetch('http://localhost:3000/api/bot/stats');
+
+        if (!response.ok) {
+            throw new Error(`HTTP Error: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        document.getElementById('servers').textContent =
+            Number(data.servers).toLocaleString('en-US');
+
+    } catch (error) {
+        console.error('โหลดสถิติไม่สำเร็จ:', error);
+    }
+}
+
+loadStatBots()
+
+setInterval(loadStatBots, 60000)

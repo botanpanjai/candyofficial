@@ -1,0 +1,88 @@
+
+
+import "dotenv/config";
+import express from "express";
+import session from "express-session";
+import cors from "cors";
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+const PORT = process.env.PORT || 3000
+const SECRET_ID = process.env.BOT_SECRET2
+const URL_AUTH = process.env.URL_DISCORD_AUTHORIZATION
+
+
+app.get("/api/me", async (req, res) => {
+    try {
+        // ตรวจสอบ Session และ Access Token
+        const accessToken = req.session?.accessToken;
+
+        if (!accessToken) {
+            return res.status(401).json({
+                success: false,
+                message: "กรุณาเข้าสู่ระบบก่อน"
+            });
+        }
+
+        // ดึงข้อมูลผู้ใช้จาก Discord API
+        const response = await fetch(
+            "https://discord.com/api/users/@me",
+            {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${accessToken}`
+                }
+            }
+        );
+
+        // ตรวจสอบ Response จาก Discord
+        if (!response.ok) {
+            return res.status(response.status).json({
+                success: false,
+                message: "ไม่สามารถดึงข้อมูล Discord ได้"
+            });
+        }
+
+        const user = await response.json();
+
+        // ตรวจสอบว่ามีข้อมูล User หรือไม่
+        if (!user.id) {
+            return res.status(500).json({
+                success: false,
+                message: "ข้อมูลผู้ใช้ไม่ถูกต้อง"
+            });
+        }
+
+        // สร้าง Avatar URL
+        const avatar = user.avatar
+            ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${user.avatar.startsWith("a_") ? "gif" : "png"}?size=256`
+            : `https://cdn.discordapp.com/embed/avatars/${(BigInt(user.id) >> 22n) % 6n}.png`;
+
+        // ส่งข้อมูลกลับไปยัง Frontend
+        return res.json({
+            success: true,
+            id: user.id,
+            username: user.username,
+            global_name: user.global_name,
+            avatar: avatar
+        });
+
+    } catch (error) {
+        console.error("❌ API /api/me:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal Server Error"
+        });
+    }
+});
+
+
+app.listen(PORT,"0.0.0.0",  () => {
+    console.log(`server-login  running on port ${PORT}`);
+});
+
+

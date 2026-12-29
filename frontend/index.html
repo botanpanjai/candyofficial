@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candy Bot — บอท Discord ที่ช่วยดูแลเซิร์ฟเวอร์</title>
+    <meta name="description" content="Candy Bot บอท Discord ที่ช่วยจัดการเซิร์ฟเวอร์ได้ง่ายขึ้น โดย Alchemy Team">
+    <link rel="stylesheet" href="/frontend/style.css">
+</head>
+<body>
+
+    <header class="nav">
+        <a class="brand" href="index.html">
+            <img src="pictures/candy.png" alt="">
+            <span>Candy</span>
+        </a>
+        <nav>
+            <a class="nav-opt" href="#about">เกี่ยวกับ</a>
+            <a href="#team">ผู้พัฒนา</a>
+            <a href="้help.html">ช่วยเหลือ</a>
+            <a class="btn btn-sm" href="https://discord.com/oauth2/authorize?client_id=1454904927699734731&scope=bot%20applications.commands" target="_blank" rel="noopener">เชิญบอท</a>
+            <a href="https://discord.com/oauth2/authorize?client_id=1508010310727106652&response_type=code&redirect_uri=https%3A%2F%2Flocalhost%3A3100%2Fauth%2Fdiscord%2Fcallback&scope=identify">
+                <img id="discord-login" src="https://static.vecteezy.com/system/resources/previews/023/741/147/non_2x/discord-logo-icon-social-media-icon-free-png.png" alt="Discord" width="50" height="50" style="vertical-align: middle; margin-right: 6px;">
+
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero-bg">
+        <section class="hero wrap" id="top">
+            <div class="hero-text">
+                <p class="eyebrow"><i class="dot"></i> Online · Discord Bot</p>
+                <h1><span class="mark">Candy</span><br>Bot<b>.</b></h1>
+                <p class="lead" id="description">บอท Discord ที่ช่วยจัดการเซิร์ฟเวอร์ได้ง่ายขึ้น</p>
+                <div class="hero-actions">
+                    <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1454904927699734731&scope=bot%20applications.commands" target="_blank" rel="noopener">เชิญบอทเข้าเซิร์ฟเวอร์</a>
+                    <a class="link" href="#about">ดูว่าทำอะไรได้บ้าง</a>
+                    <a class="link" href="้help.html">ศูนย์ช่วยเหลือ →</a>
+                </div>
+            </div>
+            <div class="hero-art">
+                <div class="sticker"><img src="pictures/candy.png" alt="Candy"></div>
+                <span class="badge">by<br>Alchemy<br>Team</span>
+            </div>
+        </section>
+        </div>
+
+        <section class="stats" aria-label="สถิติ">
+            <div class="wrap stats-grid">
+                <div>
+                    <strong id="servers">0</strong>
+                    <span>เซิร์ฟเวอร์</span>
+                </div>
+
+                <div>
+                    <strong id="members">0</strong>
+                    <span>สมาชิก</span>
+                </div>
+
+                <div>
+                    <strong id="botStatus">กำลังโหลด...</strong>
+                    <span>สถานะ</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="about wrap" id="about">
+            <div class="about-head reveal">
+                <p class="eyebrow">เกี่ยวกับบอท</p>
+                <h2>ดูแลเซิร์ฟเวอร์ให้เบาลง ไม่ต้องทำทุกอย่างเอง</h2>
+                <p>สร้างและจัดการเซิร์ฟเวอร์ Discord ได้ง่ายขึ้น พร้อมฟีเจอร์ป้องกัน ระบบแชท Community และคำสั่งสนุก ๆ อีกมากมาย</p>
+                <figure class="about-thumb">
+                    <img src="pictures/candy_full_web.jpg" alt="Candy Bot" loading="lazy">
+                </figure>
+            </div>
+            <ol class="features">
+                <li class="reveal">
+                    <span class="num">01</span>
+                    <div><h3>ฟีเจอร์ป้องกัน</h3><p>ช่วยคุมความเรียบร้อยของเซิร์ฟเวอร์ ลดภาระของทีมดูแล</p></div>
+                </li>
+                <li class="reveal">
+                    <span class="num">02</span>
+                    <div><h3>ระบบแชท Community</h3><p>ทำให้สมาชิกคุยกันได้สนุกและเป็นระเบียบมากขึ้น</p></div>
+                </li>
+                <li class="reveal">
+                    <span class="num">03</span>
+                    <div><h3>คำสั่งสนุก ๆ</h3><p>คำสั่งเล็ก ๆ ที่ช่วยให้เซิร์ฟเวอร์มีชีวิตชีวามากขึ้น</p></div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="team wrap" id="team">
+            <div class="team-head reveal">
+                <h2>ผู้พัฒนา</h2>
+                <p>ทีมเล็ก ๆ ที่อยู่เบื้องหลัง Candy</p>
+            </div>
+            <ul class="devs">
+                <li class="dev reveal">
+                    <div class="av av-yandev"></div>
+                    <div class="dev-id"><h3>yandev</h3><span>@functionalertkuy</span></div>
+                    <p class="dev-role">Development, Debug, Tester</p>
+                </li>
+                <li class="dev reveal">
+                    <div class="av av-ami"></div>
+                    <div class="dev-id"><h3>Ami</h3><span>@axmy_05</span></div>
+                    <p class="dev-role">Creative, Concept Design, Tester</p>
+                </li>
+                <li class="dev reveal">
+                    <div class="av av-shiba"></div>
+                    <div class="dev-id"><h3>Sihba DEV</h3><span>@q_pmo</span></div>
+                    <p class="dev-role">Ideas, Creative, Advisory</p>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <div class="wrap foot-in">
+            <strong>Candy Bot</strong>
+            <span>By Alchemy Team</span>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+    <script src="statsBot.js"></script>
+    <script src="discord_login.js"></script>
+</body>
+</html>
