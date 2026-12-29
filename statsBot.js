@@ -14,6 +14,13 @@ async function loadStatBots() {
         document.getElementById('servers').textContent =
             Number(data.servers).toLocaleString('en-US');
 
+        document.getElementById('members').textContent =
+            Number(data.members).toLocaleString('en-US');
+
+        document.getElementById('botStatus').textContent =
+            Number(data.status).toLocaleString('en-US');
+
+
     } catch (error) {
         console.error('โหลดสถิติไม่สำเร็จ:', error);
     }
