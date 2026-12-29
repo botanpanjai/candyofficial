@@ -18,7 +18,7 @@ async function loadStatBots() {
             Number(data.members).toLocaleString('en-US');
 
         document.getElementById('botStatus').textContent =
-            Number(data.status).toLocaleString('en-US');
+            String(data.status).toLocaleString('en-US');
 
 
     } catch (error) {
