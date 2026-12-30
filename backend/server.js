@@ -73,52 +73,148 @@ app.get("/api/bot/stats", (req, res) => {
     });
 });
 
+
 const DEVELOPERS = {
     yandev: "1405831980473389126",
     ami: "1475391938373877770",
     shiba: "1390221123098116228"
 };
 
-const DEV_CACHE_MS = 60 * 60 * 1000; // 1 ชั่วโมง
+const DEV_CACHE_MS = 60 * 60 * 1000;
+const DEV_RETRY_MS = 60 * 1000;
+
 const devCache = new Map();
+const devRequests = new Map();
+const devRetry = new Map();
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function getDeveloper(key, id) {
     const cached = devCache.get(key);
-    if (cached && cached.expiresAt > Date.now()) return cached.data;
+
+    // ใช้ Cache ที่ยังไม่หมดอายุ
+    if (cached && cached.expiresAt > Date.now()) {
+        return cached.data;
+    }
+
+    // ป้องกัน Request ซ้ำของคนเดียวกัน
+    if (devRequests.has(key)) {
+        return devRequests.get(key);
+    }
+
+    // ป้องกันการยิงซ้ำหลังโดน Rate Limit
+    if ((devRetry.get(key) || 0) > Date.now()) {
+        return cached?.data ?? null;
+    }
+
+    const request = (async () => {
+        try {
+            if (!process.env.BOT_TOKEN) {
+                throw new Error("BOT_TOKEN is missing");
+            }
+
+            for (let attempt = 0; attempt < 3; attempt++) {
+                const response = await fetch(
+                    `https://discord.com/api/v10/users/${id}`,
+                    {
+                        headers: {
+                            Authorization: `Bot ${process.env.BOT_TOKEN}`
+                        },
+                        signal: AbortSignal.timeout(10000)
+                    }
+                );
+
+                if (response.status === 429) {
+                    const body = await response.json().catch(() => ({}));
+
+                    const retryAfter =
+                        Number(body.retry_after || response.headers.get("retry-after")) * 1000 || 60000;
+
+                    console.warn(
+                        `Discord Rate Limited: ${key}, retry after ${retryAfter}ms`
+                    );
+
+                    devRetry.set(key, Date.now() + retryAfter);
+
+                    if (attempt < 2 && retryAfter <= 10000) {
+                        await sleep(retryAfter);
+                        continue;
+                    }
+
+                    return cached?.data ?? null;
+                }
+
+                if (!response.ok) {
+                    throw new Error(`Discord returned ${response.status}`);
+                }
+
+                const user = await response.json();
+
+                const data = {
+                    key,
+                    username: user.username,
+                    avatar: user.avatar
+                        ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${user.avatar.startsWith("a_") ? "gif" : "png"}?size=256`
+                        : `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(user.id) >> 22n) % 6n)}.png`
+                };
+
+                devCache.set(key, {
+                    data,
+                    expiresAt: Date.now() + DEV_CACHE_MS
+                });
+
+                devRetry.delete(key);
+
+                console.log(`Developer "${key}" updated ✅`);
+
+                return data;
+            }
+
+            return cached?.data ?? null;
+
+        } catch (error) {
+            console.error(
+                `Fetch developer "${key}" failed:`,
+                error.message
+            );
+
+            devRetry.set(key, Date.now() + DEV_RETRY_MS);
+
+            return cached?.data ?? null;
+        }
+    })();
+
+    devRequests.set(key, request);
 
     try {
-        const response = await fetch(`https://discord.com/api/v10/users/${id}`, {
-            headers: { Authorization: `Bot ${process.env.BOT_TOKEN}` },
-            signal: AbortSignal.timeout(5000)
-        });
-
-        if (!response.ok) throw new Error(`Discord returned ${response.status}`);
-
-        const user = await response.json();
-        const data = {
-            key,
-            username: user.username,
-            avatar: user.avatar
-                ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${user.avatar.startsWith("a_") ? "gif" : "png"}?size=256`
-                : `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(user.id) >> 22n) % 6n)}.png`
-        };
-
-        devCache.set(key, { data, expiresAt: Date.now() + DEV_CACHE_MS });
-        return data;
-    } catch (error) {
-        console.error(`Fetch developer "${key}" failed:`, error.message);
-        return cached?.data ?? null; 
+        return await request;
+    } finally {
+        devRequests.delete(key);
     }
 }
 
 app.get("/api/developers", async (_req, res) => {
-    const results = await Promise.all(
-        Object.entries(DEVELOPERS).map(([key, id]) => getDeveloper(key, id))
-    );
+    try {
+        const results = await Promise.all(
+            Object.entries(DEVELOPERS).map(([key, id]) =>
+                getDeveloper(key, id)
+            )
+        );
 
-    res.json({ success: true, developers: results.filter(Boolean) });
+        res.json({
+            success: true,
+            developers: results.filter(Boolean)
+        });
+
+    } catch (error) {
+        console.error("Developers API Error:", error);
+
+        res.status(500).json({
+            success: false,
+            developers: []
+        });
+    }
 });
-
 
 
 
