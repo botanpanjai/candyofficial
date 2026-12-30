@@ -92,17 +92,16 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function getDeveloper(key, id) {
     const cached = devCache.get(key);
 
-    // ใช้ Cache ที่ยังไม่หมดอายุ
     if (cached && cached.expiresAt > Date.now()) {
         return cached.data;
     }
 
-    // ป้องกัน Request ซ้ำของคนเดียวกัน
+    // กัน Request ซ้ำ
     if (devRequests.has(key)) {
         return devRequests.get(key);
     }
 
-    // ป้องกันการยิงซ้ำหลังโดน Rate Limit
+    // กันยิงซ้ำตอน Rate Limit
     if ((devRetry.get(key) || 0) > Date.now()) {
         return cached?.data ?? null;
     }
@@ -153,6 +152,7 @@ async function getDeveloper(key, id) {
                 const data = {
                     key,
                     username: user.username,
+                    global_name: user.global_name || user.username, // display name
                     avatar: user.avatar
                         ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${user.avatar.startsWith("a_") ? "gif" : "png"}?size=256`
                         : `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(user.id) >> 22n) % 6n)}.png`
@@ -218,6 +218,7 @@ app.get("/api/developers", async (_req, res) => {
 
 
 
-app.listen(PORT,"0.0.0.0",  () => {
+app.listen(PORT, "0.0.0.0", () => {
     console.log(`server running on port ${PORT}`);
 });
+

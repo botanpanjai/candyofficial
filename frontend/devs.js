@@ -9,10 +9,17 @@
             const avatar = document.querySelector(`.av-${dev.key}`);
             if (!avatar) continue;
 
+            const card = avatar.closest(".dev");
             avatar.style.backgroundImage = `url("${dev.avatar}")`;
-            avatar.closest(".dev").querySelector(".dev-id span").textContent = `@${dev.username}`;
+
+          
+            const displayName = dev.global_name || dev.globalName;
+            if (displayName) card.querySelector(".dev-id h3").textContent = displayName;
+
+            card.querySelector(".dev-id span").textContent = `@${dev.username}`;
         }
     } catch (error) {
         console.error("โหลดข้อมูล developer ไม่สำเร็จ:", error);
     }
 })();
+
