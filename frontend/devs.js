@@ -1,6 +1,6 @@
 (async () => {
     try {
-        const response = await fetch("http://localhost:3000/api/developers");
+        const response = await fetch("https://candyofficial-backend.onrender.com/api/developers");
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const { developers } = await response.json();

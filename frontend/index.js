@@ -52,7 +52,6 @@ if (!reduce && "IntersectionObserver" in window) {
     counters.forEach((el) => co.observe(el));
 }
 
-/* เคอร์เซอร์เคลื่อนไหว (แปลงจาก pink-girl-anim-256.webp: 2 เฟรม 1000ms / 450ms, จุดคลิกอยู่ปลายลูกศร) */
 (function () {
     if (!window.matchMedia("(pointer: fine)").matches) return;
     const frames = [
@@ -60,7 +59,7 @@ if (!reduce && "IntersectionObserver" in window) {
         { ms: 450, img: "data:image/png;base64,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" }
     ];
     const hotspot = "1 2";
-    frames.forEach((f) => { new Image().src = f.img; });          // โหลดล่วงหน้า กันเคอร์เซอร์กะพริบ
+    frames.forEach((f) => { new Image().src = f.img; });          
 
     const style = document.createElement("style");
     document.head.appendChild(style);
@@ -80,6 +79,6 @@ if (!reduce && "IntersectionObserver" in window) {
 })();
 
 
-document.getElementById('loginBtn').onclick = () => {
-    window.location.href = "http://localhost:3100/auth/discord/login";
-}
+// document.getElementById('loginBtn').onclick = () => {
+//     window.location.href = "http://localhost:3100/auth/discord/login";
+// }
