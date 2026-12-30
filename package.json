@@ -4,17 +4,19 @@
   "description": "",
   "main": "./backend/server.js",
   "type": "module",
-"scripts": {
+  "scripts": {
     "server": "node ./backend/server.js",
-    "dc": "node ./backend/discord.auth.js"
-},
+    "dc": "node ./backend/discord_auth.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.6",
+    "discord.js": "^14.29.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-session": "^1.19.0",
     "hono": "^5.0.6"
   }
 }

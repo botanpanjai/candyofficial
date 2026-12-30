@@ -37,3 +37,8 @@ desktop.ini
 # Temporary files
 *.tmp
 *.bak
+
+.env
+.env.*
+node_modules/
+*.bak

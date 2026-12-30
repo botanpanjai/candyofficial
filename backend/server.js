@@ -15,7 +15,7 @@ const STALE_MS = 3 * 60 * 1000;
 let botStats = {
     servers: 0,
     members: 0,
-    status: "offline",
+    status: "offline🔴",
     updatedAt: null
 };
 
@@ -72,6 +72,54 @@ app.get("/api/bot/stats", (req, res) => {
         status: stale ? "offline" : botStats.status
     });
 });
+
+const DEVELOPERS = {
+    yandev: "1405831980473389126",
+    ami: "1475391938373877770",
+    shiba: "1390221123098116228"
+};
+
+const DEV_CACHE_MS = 60 * 60 * 1000; // 1 ชั่วโมง
+const devCache = new Map();
+
+async function getDeveloper(key, id) {
+    const cached = devCache.get(key);
+    if (cached && cached.expiresAt > Date.now()) return cached.data;
+
+    try {
+        const response = await fetch(`https://discord.com/api/v10/users/${id}`, {
+            headers: { Authorization: `Bot ${process.env.BOT_TOKEN}` },
+            signal: AbortSignal.timeout(5000)
+        });
+
+        if (!response.ok) throw new Error(`Discord returned ${response.status}`);
+
+        const user = await response.json();
+        const data = {
+            key,
+            username: user.username,
+            avatar: user.avatar
+                ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${user.avatar.startsWith("a_") ? "gif" : "png"}?size=256`
+                : `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(user.id) >> 22n) % 6n)}.png`
+        };
+
+        devCache.set(key, { data, expiresAt: Date.now() + DEV_CACHE_MS });
+        return data;
+    } catch (error) {
+        console.error(`Fetch developer "${key}" failed:`, error.message);
+        return cached?.data ?? null; 
+    }
+}
+
+app.get("/api/developers", async (_req, res) => {
+    const results = await Promise.all(
+        Object.entries(DEVELOPERS).map(([key, id]) => getDeveloper(key, id))
+    );
+
+    res.json({ success: true, developers: results.filter(Boolean) });
+});
+
+
 
 
 app.listen(PORT,"0.0.0.0",  () => {
