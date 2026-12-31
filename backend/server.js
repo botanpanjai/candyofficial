@@ -30,13 +30,15 @@ app.post("/api/bot/stats", (req, res) => {
         });
     }
 
-    const { servers, members, status } = req.body ?? {};
+    const { servers, members, status, commands } = req.body ?? {};
 
     if (
         !Number.isInteger(servers) ||
         !Number.isInteger(members) ||
+        !Number.isInteger(commands) ||
         servers < 0 ||
         members < 0 ||
+        commands < 0 ||
         typeof status !== "string" ||
         status.length > 20
     ) {
@@ -50,6 +52,7 @@ app.post("/api/bot/stats", (req, res) => {
         servers,
         members,
         status,
+        commands,
         updatedAt: new Date().toISOString()
     };
 
@@ -215,7 +218,6 @@ app.get("/api/developers", async (_req, res) => {
         });
     }
 });
-
 
 
 app.listen(PORT, "0.0.0.0", () => {
